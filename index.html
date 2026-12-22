@@ -2,365 +2,369 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101114">
-  <meta name="description" content="The personal website of Jan Židlický. Projects, photography and links.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jan Židlický — Personal Website</title>
 
-  <title>Jan Židlický | Personal Website</title>
+    <style>
+        :root {
+            --bg: #101114;
+            --card: #18191e;
+            --white: #f5f5f5;
+            --muted: #92939d;
+            --border: #292a30;
+        }
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    :root {
-      --bg: #101114;
-      --card: #18191e;
-      --white: #f5f5f5;
-      --muted: #92939d;
-      --border: #292a30;
-    }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    html {
-      scroll-behavior: smooth;
-    }
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
 
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
+        .container {
+            width: min(1050px, 90%);
+            margin: 0 auto;
+        }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+        /* HERO */
 
-    .container {
-      width: min(1050px, 90%);
-      margin: auto;
-    }
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 0;
+        }
 
-    /* HERO */
+        .hero-label {
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
 
-    .hero {
-      padding: 125px 0 115px;
-      border-bottom: 1px solid var(--border);
-    }
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
 
-    .label {
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
+        .hero h2 {
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 400;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
 
-    h1 {
-      font-size: clamp(48px, 9vw, 88px);
-      letter-spacing: -5px;
-      line-height: 1.05;
-      font-weight: 700;
-    }
+        .hero p {
+            color: var(--muted);
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
 
-    .hero h2 {
-      color: var(--muted);
-      font-size: clamp(22px, 4vw, 34px);
-      font-weight: 400;
-      margin-top: 15px;
-      letter-spacing: -1px;
-    }
+        .button {
+            display: inline-block;
+            color: var(--white);
+            text-decoration: none;
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
 
-    .hero p {
-      color: var(--muted);
-      max-width: 470px;
-      margin-top: 25px;
-      font-size: 16px;
-    }
+        .button:hover {
+            background: var(--card);
+            border-color: var(--muted);
+        }
 
-    .button {
-      display: inline-block;
-      margin-top: 35px;
-      padding: 13px 23px;
-      background: var(--white);
-      color: #101114;
-      border-radius: 5px;
-      font-size: 14px;
-      font-weight: 700;
-    }
+        /* SECTIONS */
 
-    .button:hover {
-      background: #d4d4d8;
-    }
+        section {
+            padding: 65px 0;
+            border-top: 1px solid var(--border);
+        }
 
-    /* SECTIONS */
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 20px;
+        }
 
-    section {
-      padding: 85px 0;
-      border-bottom: 1px solid var(--border);
-    }
+        .section-heading h2 {
+            font-size: 28px;
+        }
 
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 35px;
-    }
+        .section-number {
+            color: var(--muted);
+            font-size: 12px;
+        }
 
-    .section-heading h2 {
-      font-size: 28px;
-      letter-spacing: -1px;
-    }
+        /* PROJECTS */
 
-    .section-heading span {
-      color: var(--muted);
-      font-size: 12px;
-    }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
 
-    /* PROJECTS */
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 26px;
+            transition: border-color 0.2s;
+        }
 
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
+        .project-card:hover {
+            border-color: #55565e;
+        }
 
-    .project {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 27px;
-      min-height: 180px;
-    }
+        .project-number {
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
 
-    .project-number {
-      color: var(--muted);
-      font-size: 12px;
-    }
+        .project-card h3 {
+            font-size: 21px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
 
-    .project h3 {
-      font-size: 21px;
-      margin-top: 17px;
-    }
+        .project-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
 
-    .project p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-top: 7px;
-    }
+        .project-card a {
+            display: inline-block;
+            color: var(--white);
+            font-size: 13px;
+            text-decoration: none;
+            border-bottom: 1px solid var(--muted);
+            padding-bottom: 3px;
+            transition: 0.2s;
+        }
 
-    .project a {
-      display: inline-block;
-      margin-top: 18px;
-      font-size: 13px;
-      color: white;
-      border-bottom: 1px solid #777;
-      padding-bottom: 3px;
-    }
+        .project-card a:hover {
+            color: var(--muted);
+            border-color: var(--white);
+        }
 
-    /* LINKS */
+        /* LINKS */
 
-    .links-list {
-      border-top: 1px solid var(--border);
-    }
+        .links-list {
+            display: flex;
+            flex-direction: column;
+        }
 
-    .link-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      padding: 22px 5px;
-      border-bottom: 1px solid var(--border);
-      font-size: 16px;
-    }
+        .link-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--white);
+            text-decoration: none;
+            transition: 0.2s;
+        }
 
-    .link-item span {
-      color: var(--muted);
-      font-size: 13px;
-      text-align: right;
-    }
+        .link-item:hover {
+            color: var(--muted);
+        }
 
-    .link-item:hover {
-      color: #bdbdc5;
-    }
+        .link-item span:last-child {
+            color: var(--muted);
+            font-size: 13px;
+        }
 
-    /* FOOTER */
+        /* FOOTER */
 
-    footer {
-      padding: 35px 0;
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: 12px;
-    }
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
 
-    /* MOBILE */
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
 
-    @media (max-width: 650px) {
-      .hero {
-        padding: 90px 0;
-      }
+        /* MOBILE */
 
-      h1 {
-        letter-spacing: -3px;
-      }
+        @media (max-width: 650px) {
+            .hero {
+                min-height: 65vh;
+            }
 
-      .projects {
-        grid-template-columns: 1fr;
-      }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
 
-      section {
-        padding: 65px 0;
-      }
+            .section-heading h2 {
+                font-size: 24px;
+            }
 
-      footer {
-        flex-direction: column;
-        gap: 8px;
-      }
-    }
-  </style>
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-  <div class="container">
-
     <!-- HERO -->
 
     <header class="hero">
+        <div class="container">
+            <div class="hero-label">PERSONAL WEBSITE / 2026</div>
 
-      <div class="label">
-        PERSONAL WEBSITE / 2026
-      </div>
+            <h1>Jan Židlický.</h1>
 
-      <h1>Jan Židlický.</h1>
+            <h2>Projects. Apps. Ideas.</h2>
 
-      <h2>Projects. Apps. Ideas.</h2>
+            <p>
+                Welcome to my personal website. Here you can discover
+                my projects, photography and interesting links.
+            </p>
 
-      <p>
-        Welcome to my personal website.
-        Here you can discover my projects,
-        photography and interesting links.
-      </p>
-
-      <a href="#projekty" class="button">
-        Explore Website →
-      </a>
-
+            <a href="#projekty" class="button">
+                Explore Website →
+            </a>
+        </div>
     </header>
 
-    <!-- PROJECTS -->
+    <main>
 
-    <section id="projekty">
+        <!-- PROJECTS -->
 
-      <div class="section-heading">
-        <h2>My Projects</h2>
-        <span>01 / PROJECTS</span>
-      </div>
+        <section id="projekty">
+            <div class="container">
 
-      <div class="projects">
+                <div class="section-heading">
+                    <h2>My Projects</h2>
+                    <span class="section-number">01 / PROJECTS</span>
+                </div>
 
-        <!-- PROJECT 01 -->
+                <div class="projects-grid">
 
-        <div class="project">
+                    <!-- PROJECT 01 -->
 
-          <div class="project-number">
-            PROJECT 01 / PHOTOGRAPHY
-          </div>
+                    <div class="project-card">
+                        <span class="project-number">
+                            PROJECT 01 / PHOTOGRAPHY
+                        </span>
 
-          <h3>My Photography</h3>
+                        <h3>My Photography</h3>
 
-          <p>
-            My photography, captured moments through a lens.
-          </p>
+                        <p>
+                            My photography, captured moments through a lens.
+                        </p>
 
-          <a
-            href="https://www.pexels.com/cs-cz/@janzidlicky/"
-            target="_blank"
-            rel="noopener noreferrer">
-            View Photography ↗
-          </a>
+                        <a
+                            href="https://www.pexels.com/cs-cz/@janzidlicky/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Photography ↗
+                        </a>
+                    </div>
 
-        </div>
+                    <!-- PROJECT 02 -->
 
-        <!-- PROJECT 02 -->
+                    <div class="project-card">
+                        <span class="project-number">
+                            PROJECT 02
+                        </span>
 
-        <div class="project">
+                        <h3>Bentley Clock</h3>
 
-          <div class="project-number">
-            PROJECT 02
-          </div>
+                        <p>
+                            Discover more about my Bentley Clock project.
+                        </p>
 
-          <h3>Bentley Clock</h3>
+                        <a href="bentley-clock.html">
+                            Explore Project ↗
+                        </a>
+                    </div>
 
-        </div>
+                </div>
+            </div>
+        </section>
 
-      </div>
+        <!-- LINKS -->
 
-    </section>
+        <section id="links">
+            <div class="container">
 
-    <!-- LINKS -->
+                <div class="section-heading">
+                    <h2>Link me</h2>
+                    <span class="section-number">02 / LINKS</span>
+                </div>
 
-    <section id="links">
+                <div class="links-list">
 
-      <div class="section-heading">
-        <h2>Link me</h2>
-        <span>02 / LINKS</span>
-      </div>
+                    <a
+                        class="link-item"
+                        href="https://www.pexels.com/cs-cz/@janzidlicky/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span>Pexels Photogalery</span>
+                        <span>Pexels ↗</span>
+                    </a>
 
-      <div class="links-list">
+                    <a
+                        class="link-item"
+                        href="https://soundcloud.com/bloodik"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span>SoundCloud bloodik</span>
+                        <span>Soundcloud ↗</span>
+                    </a>
 
-        <a
-          class="link-item"
-          href="https://www.pexels.com/cs-cz/@janzidlicky/"
-          target="_blank"
-          rel="noopener noreferrer">
+                    <a
+                        class="link-item"
+                        href="https://open.spotify.com/playlist/7Mb8jbR5jymtOxU2homjtM?si=7730027b723b4b8f"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span>Gym Playlist</span>
+                        <span>Spotify ↗</span>
+                    </a>
 
-          My photography
+                </div>
+            </div>
+        </section>
 
-          <span>Pexels ↗</span>
-
-        </a>
-        <a
-          class="link-item"
-          href="https://soundcloud.com/bloodik"
-          target="_blank"
-          rel="noopener noreferrer">
-
-          My SoundCloud Profile
-
-          <span>Soundcloud ↗</span>
-
-        </a>
-
-        <a
-          class="link-item"
-          href="https://open.spotify.com/playlist/7Mb8jbR5jymtOxU2homjtM?si=7730027b723b4b8f"
-          target="_blank"
-          rel="noopener noreferrer">
-
-          My Gym Playlist
-
-          <span>Spotify ↗</span>
-
-        </a>
-
-      </div>
-
-    </section>
+    </main>
 
     <!-- FOOTER -->
 
     <footer>
-      <span>© 2026 Jan Židlický</span>
-      <span>Designed with simplicity.</span>
+        <div class="container footer-content">
+            <span>© 2026 Jan Židlický</span>
+            <span>Designed with simplicity.</span>
+        </div>
     </footer>
-
-  </div>
 
 </body>
 </html>
